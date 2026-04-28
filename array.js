@@ -1,51 +1,48 @@
-const edSoa = [
-  {
-  titulo: "bulking",
-  preco: 15
-  },
-  {
-    titulo: "astolfo VS felix",
-    preco: 25
-  },
-  {
-    titulo: "como nao abrir um livro",
-    preco: 30
-  },
-  {
-    titulo: "golias",
-    preco: 67
-  },
-  {
-    titulo: "faixa de pedestre",
-    preco: 69
-  }
-]
 
-const edGalho = [
-  {
-    titulo: "suka blyat",
-    preco: 2834
-  },
-  {
-    titulo: "tudo sobre os calibres sovieticos",
-    preco: 777
-  },
-  {
-    titulo: "como calcular o bullet drop de uma gepard gm6 lynx",
-    preco: 277
-  },
-  {
-    titulo: "lana ao contrario",
-    preco: 35
-  },
-  {
-    titulo: "o jogo",
-    preco: 35
-  },
-  {
-    titulo: "how to become a femboy",
-    preco: 40
-  }
-]
+let livros = [
+  { nome: "JavaScript para Todos", preco: 45 },
+  { nome: "Node.js para Iniciantes", preco: 35 },
+  { nome: "React: Domine a Biblioteca", preco: 55 },
+  { nome: "Aprenda JavaScript do Zero", preco: 40 },
+  { nome: "Desenvolvimento Web com JavaScript", preco: 60 },
+  { nome: "JavaScript Moderno", preco: 50 },
+];
 
-module.exports = { edSoa, edPd }
+
+function mergeSort(array) {
+  if (array.length < 2) return array;
+
+  const meio = Math.floor(array.length / 2);
+  const left = mergeSort(array.slice(0, meio));
+  const right = mergeSort(array.slice(meio));
+
+  return merge(left, right);
+}
+
+
+function merge(left, right) {
+  let result = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < left.length && j < right.length) {
+    if (left[i].preco < right[j].preco) {
+      result.push(left[i]);
+      i++;
+    } else {
+      result.push(right[j]);
+      j++;
+    }
+  }
+
+  return result.concat(left.slice(i)).concat(right.slice(j));
+}
+
+
+let livrosOrdenados = mergeSort(livros);
+
+
+console.log("Livros ordenados por preço:");
+livrosOrdenados.forEach(livro => {
+  console.log(`${livro.nome} - R$ ${livro.preco}`);
+});
